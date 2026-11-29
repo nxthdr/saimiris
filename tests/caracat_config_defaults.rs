@@ -63,7 +63,10 @@ async fn test_caracat_config_defaults_if_none_provided() {
     assert_eq!(caracat.min_ttl, None);
     assert_eq!(caracat.max_ttl, None);
     assert_eq!(caracat.integrity_check, false);
-    assert_eq!(caracat.interface, caracat::utilities::get_default_interface());
+    assert_eq!(
+        caracat.interface,
+        caracat::utilities::get_default_interface()
+    );
     assert_eq!(caracat.src_ipv4_prefix, None);
     assert_eq!(caracat.src_ipv6_prefix, None);
     assert_eq!(caracat.packets, 1);

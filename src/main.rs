@@ -3,8 +3,10 @@ mod auth;
 mod client;
 mod config;
 mod probe;
+#[rustfmt::skip]
 mod probe_capnp;
 mod reply;
+#[rustfmt::skip]
 mod reply_capnp;
 
 use anyhow::Result;
