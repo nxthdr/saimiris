@@ -30,21 +30,21 @@ pub fn read_probes_from_csv<R: BufRead>(buf_reader: R) -> Result<Vec<Probe>> {
             ));
         }
 
-        let dst_addr = record[0].parse().map_err(|e| {
-            anyhow::anyhow!("Failed to parse dst_addr at line {}: {}", i + 1, e)
-        })?;
+        let dst_addr = record[0]
+            .parse()
+            .map_err(|e| anyhow::anyhow!("Failed to parse dst_addr at line {}: {}", i + 1, e))?;
 
-        let src_port = record[1].parse().map_err(|e| {
-            anyhow::anyhow!("Failed to parse src_port at line {}: {}", i + 1, e)
-        })?;
+        let src_port = record[1]
+            .parse()
+            .map_err(|e| anyhow::anyhow!("Failed to parse src_port at line {}: {}", i + 1, e))?;
 
-        let dst_port = record[2].parse().map_err(|e| {
-            anyhow::anyhow!("Failed to parse dst_port at line {}: {}", i + 1, e)
-        })?;
+        let dst_port = record[2]
+            .parse()
+            .map_err(|e| anyhow::anyhow!("Failed to parse dst_port at line {}: {}", i + 1, e))?;
 
-        let ttl = record[3].parse().map_err(|e| {
-            anyhow::anyhow!("Failed to parse ttl at line {}: {}", i + 1, e)
-        })?;
+        let ttl = record[3]
+            .parse()
+            .map_err(|e| anyhow::anyhow!("Failed to parse ttl at line {}: {}", i + 1, e))?;
 
         let protocol = match record[4].to_lowercase().as_str() {
             "udp" => caracat::models::L4::UDP,
