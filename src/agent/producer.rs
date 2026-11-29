@@ -12,7 +12,7 @@ use crate::config::AppConfig;
 use crate::reply::serialize_reply;
 
 pub async fn produce(config: &AppConfig, auth: KafkaAuth, mut rx: Receiver<Reply>) {
-    if config.kafka.out_enable == false {
+    if !config.kafka.out_enable {
         warn!("Kafka producer is disabled");
         loop {
             rx.recv()
@@ -88,7 +88,7 @@ pub async fn produce(config: &AppConfig, auth: KafkaAuth, mut rx: Receiver<Reply
             .send(
                 FutureRecord::to(config.kafka.out_topic.as_str())
                     .payload(&final_message)
-                    .key(&format!("")) // TODO
+                    .key(&String::new()) // TODO
                     .headers(OwnedHeaders::new()), // TODO
                 Duration::from_secs(0),
             )

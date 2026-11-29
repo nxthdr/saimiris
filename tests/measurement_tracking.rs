@@ -197,7 +197,7 @@ async fn test_measurement_tracking_state_management() {
 
     // Clean up completed measurement
     probes_sent_in_measurement.remove(&measurement_id);
-    assert!(probes_sent_in_measurement.get(&measurement_id).is_none());
+    assert!(!probes_sent_in_measurement.contains_key(&measurement_id));
 }
 
 #[tokio::test]

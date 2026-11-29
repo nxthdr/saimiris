@@ -153,7 +153,7 @@ pub fn spawn_healthcheck_loop(
             // Step 4: Update agent config
             let gateway_configs: Vec<GatewayAgentConfig> = caracat_configs
                 .iter()
-                .map(|config| GatewayAgentConfig::from(config))
+                .map(GatewayAgentConfig::from)
                 .collect();
 
             match client
@@ -289,10 +289,10 @@ mod tests {
         assert_eq!(gateway_config.name, Some("test-config".to_string()));
         assert_eq!(gateway_config.batch_size, 100);
         assert_eq!(gateway_config.instance_id, 1);
-        assert_eq!(gateway_config.dry_run, false);
+        assert!(!gateway_config.dry_run);
         assert_eq!(gateway_config.min_ttl, Some(10));
         assert_eq!(gateway_config.max_ttl, Some(255));
-        assert_eq!(gateway_config.integrity_check, true);
+        assert!(gateway_config.integrity_check);
         assert_eq!(gateway_config.interface, "eth0".to_string());
         assert_eq!(
             gateway_config.src_ipv4_prefix,

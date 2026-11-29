@@ -32,10 +32,10 @@ async fn test_caracat_config_defaults_enforced() {
     let caracat = &config.caracat[0];
     assert_eq!(caracat.batch_size, 100);
     assert_eq!(caracat.instance_id, 0);
-    assert_eq!(caracat.dry_run, false);
+    assert!(!caracat.dry_run);
     assert_eq!(caracat.min_ttl, None);
     assert_eq!(caracat.max_ttl, None);
-    assert_eq!(caracat.integrity_check, false);
+    assert!(!caracat.integrity_check);
     assert_eq!(caracat.src_ipv4_prefix, None);
     assert_eq!(caracat.src_ipv6_prefix, None);
     assert_eq!(caracat.packets, 1);
@@ -52,17 +52,17 @@ async fn test_caracat_config_defaults_if_none_provided() {
     writeln!(file, "agent:").unwrap();
     writeln!(file, "  metrics_address: '0.0.0.0:8080'").unwrap();
     // No caracat section at all
-    writeln!(file, "").unwrap();
+    writeln!(file).unwrap();
     drop(file);
 
     let config = app_config(config_path.to_str().unwrap()).await.unwrap();
     let caracat = &config.caracat[0];
     assert_eq!(caracat.batch_size, 100);
     assert_eq!(caracat.instance_id, 0);
-    assert_eq!(caracat.dry_run, false);
+    assert!(!caracat.dry_run);
     assert_eq!(caracat.min_ttl, None);
     assert_eq!(caracat.max_ttl, None);
-    assert_eq!(caracat.integrity_check, false);
+    assert!(!caracat.integrity_check);
     assert_eq!(
         caracat.interface,
         caracat::utilities::get_default_interface()
