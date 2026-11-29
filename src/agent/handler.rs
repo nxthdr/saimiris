@@ -420,7 +420,10 @@ pub async fn handle(config: &AppConfig) -> Result<()> {
                     }
                 };
 
-                trace!("Attempting to send {} probes to selected sender instance via async channel", probes_count);
+                trace!(
+                    "Attempting to send {} probes to selected sender instance via async channel",
+                    probes_count
+                );
                 match sender_channel.try_send(probes_with_source) {
                     Ok(()) => {
                         trace!("Probes successfully queued for the selected sender instance via async send.");

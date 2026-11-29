@@ -70,8 +70,7 @@ impl ReceiveLoop {
                         counter!("saimiris_receiver_received_total", metrics_labels.clone())
                             .increment(1);
                         if !config.integrity_check
-                            || (config.integrity_check
-                                && Self::is_valid_for_any_instance(&reply, &valid_instance_ids))
+                            || Self::is_valid_for_any_instance(&reply, &valid_instance_ids)
                         {
                             // Send to the Tokio MPSC channel. This is an async operation,
                             // so we need to block on it from this synchronous thread.

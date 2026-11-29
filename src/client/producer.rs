@@ -119,7 +119,7 @@ pub async fn produce(
             .send(
                 FutureRecord::to(topic)
                     .payload(message)
-                    .key(&format!(""))
+                    .key(&String::new())
                     .headers(message_headers),
                 Duration::from_secs(0),
             )

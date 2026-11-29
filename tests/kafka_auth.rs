@@ -4,8 +4,10 @@ use saimiris::config::KafkaConfig;
 
 #[test]
 fn test_kafka_auth_plaintext() {
-    let mut config = KafkaConfig::default();
-    config.auth_protocol = "PLAINTEXT".to_string();
+    let config = KafkaConfig {
+        auth_protocol: "PLAINTEXT".to_string(),
+        ..Default::default()
+    };
     let auth = match config.auth_protocol.as_str() {
         "PLAINTEXT" => KafkaAuth::PlainText,
         "SASL_PLAINTEXT" => KafkaAuth::SasalPlainText(SaslAuth {
@@ -15,13 +17,15 @@ fn test_kafka_auth_plaintext() {
         }),
         _ => panic!("Invalid Kafka producer authentication protocol"),
     };
-    matches!(auth, KafkaAuth::PlainText);
+    assert!(matches!(auth, KafkaAuth::PlainText));
 }
 
 #[test]
 fn test_kafka_auth_sasl_plaintext() {
-    let mut config = KafkaConfig::default();
-    config.auth_protocol = "SASL_PLAINTEXT".to_string();
+    let config = KafkaConfig {
+        auth_protocol: "SASL_PLAINTEXT".to_string(),
+        ..Default::default()
+    };
     let auth = match config.auth_protocol.as_str() {
         "PLAINTEXT" => KafkaAuth::PlainText,
         "SASL_PLAINTEXT" => KafkaAuth::SasalPlainText(SaslAuth {
@@ -31,5 +35,5 @@ fn test_kafka_auth_sasl_plaintext() {
         }),
         _ => panic!("Invalid Kafka producer authentication protocol"),
     };
-    matches!(auth, KafkaAuth::SasalPlainText(_));
+    assert!(matches!(auth, KafkaAuth::SasalPlainText(_)));
 }
