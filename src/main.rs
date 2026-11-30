@@ -4,10 +4,14 @@ mod client;
 mod config;
 mod probe;
 #[rustfmt::skip]
-mod probe_capnp;
+mod probe_capnp {
+    include!(concat!(env!("OUT_DIR"), "/probe_capnp.rs"));
+}
 mod reply;
 #[rustfmt::skip]
-mod reply_capnp;
+mod reply_capnp {
+    include!(concat!(env!("OUT_DIR"), "/reply_capnp.rs"));
+}
 
 use anyhow::Result;
 use clap::{Args, CommandFactory, Parser, Subcommand};
