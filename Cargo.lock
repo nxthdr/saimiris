@@ -187,9 +187,9 @@ dependencies = [
 
 [[package]]
 name = "caracat"
-version = "2.0.0"
+version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f112ee38b19cb17bf75b734de14718a177c31d623dbd330e16cf35c25a211f9"
+checksum = "a93e86cc70ae82a99362652c1b8ed13ac7d545f08f6612345970ba6ce0926774"
 dependencies = [
  "anyhow",
  "circular-queue",
@@ -2424,7 +2424,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
