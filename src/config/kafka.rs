@@ -23,6 +23,10 @@ pub struct KafkaConfig {
     pub auth_sasl_password: String,
     #[serde(default = "default_kafka_auth_sasl_mechanism")]
     pub auth_sasl_mechanism: String,
+    /// SASL_SSL only: PEM-encoded CA certificate(s) to trust for the broker
+    /// instead of the system CA store, e.g. a private CA.
+    #[serde(default)]
+    pub auth_ssl_ca_pem: Option<String>,
     #[serde(default = "default_kafka_message_max_bytes")]
     pub message_max_bytes: usize,
     #[serde(default = "default_kafka_in_topics")]
