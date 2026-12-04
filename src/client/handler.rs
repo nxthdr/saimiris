@@ -4,7 +4,7 @@ use csv::ReaderBuilder;
 use std::io::{stdin, BufRead};
 use tracing::trace;
 
-use crate::auth::{KafkaAuth, SaslAuth};
+use crate::auth::KafkaAuth;
 use crate::client::producer::produce;
 use crate::config::{AppConfig, ClientConfig};
 
@@ -76,19 +76,7 @@ pub async fn handle(config: &AppConfig, client_config: ClientConfig) -> Result<(
     trace!("{:?}", config);
 
     // Configure Kafka authentication
-    let auth = match config.kafka.auth_protocol.as_str() {
-        "PLAINTEXT" => KafkaAuth::PlainText,
-        "SASL_PLAINTEXT" => KafkaAuth::SasalPlainText(SaslAuth {
-            username: config.kafka.auth_sasl_username.clone(),
-            password: config.kafka.auth_sasl_password.clone(),
-            mechanism: config.kafka.auth_sasl_mechanism.clone(),
-        }),
-        _ => {
-            return Err(anyhow::anyhow!(
-                "Invalid Kafka producer authentication protocol"
-            ))
-        }
-    };
+    let auth = KafkaAuth::from_config(&config.kafka)?;
 
     // Read probes from file or stdin
     let probes = match client_config.probes_file {

@@ -14,7 +14,7 @@ use crate::agent::gateway::spawn_healthcheck_loop;
 use crate::agent::producer;
 use crate::agent::receiver::ReceiveLoop;
 use crate::agent::sender::{ProbesWithSource, SendLoop};
-use crate::auth::{KafkaAuth, SaslAuth};
+use crate::auth::KafkaAuth;
 use crate::config::{AppConfig, CaracatConfig};
 use crate::probe::deserialize_probes;
 
@@ -230,19 +230,7 @@ pub async fn handle(config: &AppConfig) -> Result<()> {
     }
 
     // -- Configure Kafka producer and consumer --
-    let kafka_auth = match config.kafka.auth_protocol.as_str() {
-        "PLAINTEXT" => KafkaAuth::PlainText,
-        "SASL_PLAINTEXT" => KafkaAuth::SasalPlainText(SaslAuth {
-            username: config.kafka.auth_sasl_username.clone(),
-            password: config.kafka.auth_sasl_password.clone(),
-            mechanism: config.kafka.auth_sasl_mechanism.clone(),
-        }),
-        _ => {
-            return Err(anyhow::anyhow!(
-                "Invalid Kafka producer authentication protocol"
-            ))
-        }
-    };
+    let kafka_auth = KafkaAuth::from_config(&config.kafka)?;
 
     if config.kafka.out_enable {
         info!("Kafka producer enabled. Spawning async producer task.");

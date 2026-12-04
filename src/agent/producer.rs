@@ -21,22 +21,14 @@ pub async fn produce(config: &AppConfig, auth: KafkaAuth, mut rx: Receiver<Reply
         }
     }
 
-    let producer: &FutureProducer = match auth {
-        KafkaAuth::PlainText => &ClientConfig::new()
-            .set("bootstrap.servers", config.kafka.brokers.clone())
-            .set("message.timeout.ms", "5000")
-            .create()
-            .expect("Producer creation error"),
-        KafkaAuth::SasalPlainText(scram_auth) => &ClientConfig::new()
-            .set("bootstrap.servers", config.kafka.brokers.clone())
-            .set("message.timeout.ms", "5000")
-            .set("sasl.username", scram_auth.username)
-            .set("sasl.password", scram_auth.password)
-            .set("sasl.mechanisms", scram_auth.mechanism)
-            .set("security.protocol", "SASL_PLAINTEXT")
-            .create()
-            .expect("Producer creation error"),
-    };
+    let producer: &FutureProducer = &auth
+        .apply(
+            ClientConfig::new()
+                .set("bootstrap.servers", config.kafka.brokers.clone())
+                .set("message.timeout.ms", "5000"),
+        )
+        .create()
+        .expect("Producer creation error");
 
     let mut additional_message = None;
     loop {
