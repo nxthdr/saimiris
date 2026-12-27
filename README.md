@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://nxthdr.dev/saimiris/logo.png" height="256" width="256" alt="Project Logo" />
-</p>
-
 # Saimiris
 
 > [!WARNING]
